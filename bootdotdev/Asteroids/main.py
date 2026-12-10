@@ -31,9 +31,10 @@ def main():
             if event.type == pygame.QUIT:
                 return
 
+        player.update(dt)
+        #updates player position with each iteration
         screen.fill("black")
         #fills background
-
         player.draw(screen)
         #draws player on screen
         pygame.display.flip()
