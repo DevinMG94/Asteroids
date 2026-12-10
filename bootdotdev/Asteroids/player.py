@@ -1,4 +1,8 @@
-import circleshape, constants, pygame
+import pygame
+
+import circleshape
+import constants
+from shot import Shot
 
 class Player(circleshape.CircleShape):
 
@@ -8,10 +12,10 @@ class Player(circleshape.CircleShape):
         #self.velocity = pygame.Vector2(0, 0)
         #self.radius = radius
         self.rotation = 0.0
-#####################################-Draws Ship-########################################
+
     def draw(self, screen) -> None:
         pygame.draw.polygon(screen, "white", self.triangle(), constants.LINE_WIDTH)
-#####################################-Positions ship-####################################
+
     def triangle(self) -> list[pygame.Vector2]:
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
         right = pygame.Vector2(0, 1).rotate(self.rotation + 90) * self.radius / 1.5
@@ -19,18 +23,27 @@ class Player(circleshape.CircleShape):
         b = self.position - forward * self.radius - right
         c = self.position - forward * self.radius + right
         return [a, b, c]
-#####################################-Defines rotation-####################################
     def rotate(self, dt: float) -> None:
         self.rotation += constants.PLAYER_TURN_SPEED * dt
 
-#####################################-Defines movement-####################################
     def move(self, dt: float) -> None:
-        unit_vector = pygame.Vector2(0,1) #initialises downward facing; new vector
-        rotated_vector = unit_vector.rotate(self.rotation) #updates to where it's facing
-        rotated_with_speed_vector = rotated_vector * constants.PLAYER_SPEED * dt #displacement
-        self.position += rotated_with_speed_vector #updates position
+        unit_vector = pygame.Vector2(0,1)
+        rotated_vector = unit_vector.rotate(self.rotation)
+        rotated_with_speed_vector = rotated_vector * constants.PLAYER_SPEED * dt
+        self.position += rotated_with_speed_vector
 
-###############################-Updatess rotation and movement-##############################
+    def shoot(self) -> None:
+        new_shot = Shot(self.position.x, self.position.y)
+
+        new_shot.velocity = pygame.Vector2(0,1)
+        new_shot.velocity = new_shot.velocity.rotate(self.rotation)
+        new_shot.velocity *= constants.PLAYER_SHOOT_SPEED
+
+        #unit_vector = pygame.Vector2(0,1)
+        #rotated_vector = unit_vector.rotate(self.rotation)
+        #rotated_with_speed_vector = rotated_vector * constants.PLAYER_SHOOT_SPEED * dt
+        #new_shot += rotated_with_speed_vector
+
     def update(self, dt: float) -> None:
         keys = pygame.key.get_pressed()
 
@@ -42,3 +55,5 @@ class Player(circleshape.CircleShape):
             self.move(dt)
         if keys[pygame.K_s]:
             self.move(-dt)
+        if keys[pygame.K_SPACE]:
+            self.shoot()
