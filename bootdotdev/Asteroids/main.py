@@ -1,6 +1,8 @@
 import pygame, constants, player
 from player import Player
 from logger import log_state
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 
 def main():
@@ -12,12 +14,14 @@ def main():
     screen = pygame.display.set_mode((constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT))     #screen variable
     clock = pygame.time.Clock()     #clock variable
 
-
+    asteroids = pygame.sprite.Group()
     updatable = pygame.sprite.Group()       #holds all objects that can be updated
     drawable = pygame.sprite.Group()        #holds all objects that can be drown
+    AsteroidField.containers = updatable
+    Asteroid.containers = (asteroids, updatable, drawable)
     Player.containers = (updatable, drawable)
     player = Player(constants.SCREEN_WIDTH / 2, constants.SCREEN_HEIGHT / 2)        #instantiates the player variable, at centre of screen - imported from player (player.Player)
-
+    asteroid_field = AsteroidField()
     dt = 0.0        #delta time = fps / 1000 ms
 
     #Infinite Game loop
