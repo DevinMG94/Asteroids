@@ -8,22 +8,19 @@ def main():
     #print(f"Screen width: {constants.SCREEN_WIDTH}")
     #print(f"Screen height: {constants.SCREEN_HEIGHT}")
 
-    pygame.init()
-    #initialising pygame
-    screen = pygame.display.set_mode((constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT))
-    #screen variable
-    clock = pygame.time.Clock()
-    #clock variable
-    player = Player(constants.SCREEN_WIDTH / 2, constants.SCREEN_HEIGHT / 2)
-    #instantiates the player variable, at centre of screen - imported from player (player.Player)
-    dt = 0.0
-    #delta time = fps / 1000 ms
+    pygame.init()   #initialising pygame
+    screen = pygame.display.set_mode((constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT))     #screen variable
+    clock = pygame.time.Clock()     #clock variable
 
 
+    updatable = pygame.sprite.Group()       #holds all objects that can be updated
+    drawable = pygame.sprite.Group()        #holds all objects that can be drown
+    Player.containers = (updatable, drawable)
+    player = Player(constants.SCREEN_WIDTH / 2, constants.SCREEN_HEIGHT / 2)        #instantiates the player variable, at centre of screen - imported from player (player.Player)
 
+    dt = 0.0        #delta time = fps / 1000 ms
 
-
-    #Game loop
+    #Infinite Game loop
     while True:
         log_state()
 
@@ -31,17 +28,20 @@ def main():
             if event.type == pygame.QUIT:
                 return
 
-        player.update(dt)
-        #updates player position with each iteration
-        screen.fill("black")
-        #fills background
-        player.draw(screen)
-        #draws player on screen
-        pygame.display.flip()
-        #must be called at end of while loop
-        dt = clock.tick(60) / 1000
-        #.tick() method returns the amount of time that has passed since the last time it was called
+        updatable.update(dt)
+        #player.update(dt)       #updates player position with each iteration - obsolete due to above line
 
+        screen.fill("black")        #fills background
+
+        for object in drawable:
+            object.draw(screen)
+
+        # player.draw(screen)         #draws player on screen -> obsolete due to above
+
+
+        pygame.display.flip()       #must be called at end of while loop
+        dt = clock.tick(60) / 1000      #.tick() method returns the amount of time that has passed since the last time it was called
+        #limits fps to 60
 
 
 if __name__ == "__main__":
