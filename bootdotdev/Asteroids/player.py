@@ -8,9 +8,6 @@ class Player(circleshape.CircleShape):
 
     def __init__(self, x: float, y:float) -> None:
         super().__init__(x, y, constants.PLAYER_RADIUS)
-        #self.position: pygame.Vector2 = pygame.Vector2(x, y)
-        #self.velocity = pygame.Vector2(0, 0)
-        #self.radius = radius
         self.rotation = 0.0
         self.shoot_timer = 0
 
@@ -24,6 +21,7 @@ class Player(circleshape.CircleShape):
         b = self.position - forward * self.radius - right
         c = self.position - forward * self.radius + right
         return [a, b, c]
+
     def rotate(self, dt: float) -> None:
         self.rotation += constants.PLAYER_TURN_SPEED * dt
 
