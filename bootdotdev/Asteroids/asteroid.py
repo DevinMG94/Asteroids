@@ -9,9 +9,16 @@ class Asteroid(CircleShape):
 
     def __init__(self, x: float, y: float, radius: float) -> None:
         super().__init__(x, y, radius)
+        self.shape_offsets = []
+        num_points = 12
+        for i in range(num_points):
+            angle = i * (360 / num_points)
+            dist = self.radius * random.uniform(0.8, 1.2)
+            self.shape_offsets.append(pygame.Vector2(0, 1).rotate(angle) * dist)
 
     def draw(self, screen) -> None:
-        pygame.draw.circle(screen, "white", self.position, self.radius, constants.LINE_WIDTH)
+        points = [self.position + offset for offset in self.shape_offsets]
+        pygame.draw.polygon(screen, "white", points, constants.LINE_WIDTH)
 
     def update(self, dt: float) -> None:
         self.position += self.velocity * dt
