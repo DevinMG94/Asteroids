@@ -1,9 +1,11 @@
 import pygame
+import random
 
-import circleshape, constants, random
+import constants
+from circleshape import CircleShape
 from logger import log_event
 
-class Asteroid(circleshape.CircleShape):
+class Asteroid(CircleShape):
 
     def __init__(self, x: float, y: float, radius: float) -> None:
         super().__init__(x, y, radius)
@@ -13,6 +15,7 @@ class Asteroid(circleshape.CircleShape):
 
     def update(self, dt: float) -> None:
         self.position += self.velocity * dt
+        self.wrap_around_screen()
 
     def split(self) -> None:
         self.kill()

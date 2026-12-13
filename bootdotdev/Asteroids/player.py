@@ -1,10 +1,10 @@
 import pygame
 
-import circleshape
+from circleshape import CircleShape
 import constants
 from shot import Shot
 
-class Player(circleshape.CircleShape):
+class Player(CircleShape):
 
     def __init__(self, x: float, y:float) -> None:
         super().__init__(x, y, constants.PLAYER_RADIUS)
@@ -54,3 +54,5 @@ class Player(circleshape.CircleShape):
             self.move(-dt)
         if keys[pygame.K_SPACE]:
             self.shoot()
+
+        self.wrap_around_screen()
